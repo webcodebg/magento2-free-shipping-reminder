@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="Webcode\FreeShippingReminder\ViewModel\CartProgress">
+        <arguments>
+            <argument name="checkoutSession" xsi:type="object">Magento\Checkout\Model\Session\Proxy</argument>
+        </arguments>
+    </type>
+    <type name="Magento\Checkout\CustomerData\Cart">
+        <plugin name="webcode_free_shipping_reminder_amount"
+                type="Webcode\FreeShippingReminder\Plugin\Magento\Checkout\CustomerData\CartPlugin"/>
+    </type>
+    <type name="Webcode\FreeShippingReminder\Plugin\Magento\Checkout\CustomerData\CartPlugin">
+        <arguments>
+            <argument name="checkoutSession" xsi:type="object">Magento\Checkout\Model\Session\Proxy</argument>
+        </arguments>
+    </type>
+</config>

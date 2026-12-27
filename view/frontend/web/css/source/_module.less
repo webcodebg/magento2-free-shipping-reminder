@@ -57,5 +57,44 @@
         }
     }
 
+    .free-shipping-reminder-popup{
+        margin: 12px 0;
+        .minprogress-heading{
+            align-items: baseline;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2px 10px;
+            justify-content: space-between;
+        }
+        .minprogress-title{
+            margin: 0;
+        }
+        .progress-amounts{
+            font-size: 12px;
+            white-space: nowrap;
+        }
+        .minprogress-native{
+            appearance: none;
+            background: #f5f5f5;
+            border: 0;
+            border-radius: 4px;
+            box-shadow: inset 0 1px 2px fade(@color-black, 10);
+            display: block;
+            height: 8px;
+            margin-top: 5px;
+            overflow: hidden;
+            width: 100%;
+            &::-webkit-progress-bar{
+                background: #f5f5f5;
+            }
+            &::-webkit-progress-value{
+                background: @theme__color__secondary;
+            }
+            &::-moz-progress-bar{
+                background: @theme__color__secondary;
+            }
+        }
+    }
+
 }
 

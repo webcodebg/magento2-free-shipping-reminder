@@ -1,0 +1,29 @@
+<?php
+/**
+ * @package   Webcode_FreeShippingReminder
+ * @copyright Copyright © 2026 Webcode (https://webcode.bg/)
+ * @license   https://opensource.org/licenses/OSL-3.0 Open Software License (OSL 3.0)
+ *
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+
+/** @var \Webcode\FreeShippingReminder\ViewModel\CartProgress $progress */
+$progress = $block->getData('view_model');
+if (!$progress->isVisible()) {
+    return;
+}
+?>
+<div class="free-shipping-reminder free-shipping-reminder-popup">
+    <div class="minprogress-heading">
+        <?php // The message is an admin setting that allows HTML. ?>
+        <span class="minprogress-title"><?= /* @noEscape */ $progress->getMessage() ?></span>
+        <span class="progress-amounts">
+            <?= $escaper->escapeHtml($progress->getFormattedSubtotal()) ?>
+            / <?= $escaper->escapeHtml($progress->getFormattedThreshold()) ?>
+        </span>
+    </div>
+    <progress class="minprogress-native"
+              max="100"
+              value="<?= $escaper->escapeHtmlAttr((string) $progress->getPercentage()) ?>"></progress>
+</div>

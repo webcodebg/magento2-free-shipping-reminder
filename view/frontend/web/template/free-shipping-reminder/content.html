@@ -3,7 +3,7 @@
     <div class="minprogress" id="progress">
         <div class="minprogress-active striped" id="child-progress" data-bind="style: { width: getPercentage() + '%' } ">
             <div class="progress-label">
-                <span data-bind="html: cart().subtotal"></span><span> / </span><span data-bind="text: getFormattedPrice(maxprice)"></span>
+                <span data-bind="text: getFormattedPrice(getAmount())"></span><span> / </span><span data-bind="text: getFormattedPrice(maxprice)"></span>
             </div>
         </div>
     </div>

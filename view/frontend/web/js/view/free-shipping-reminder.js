@@ -30,8 +30,23 @@ define([
             return customerData.get('cart')().summary_count;
         },
 
+        /**
+         * The amount the Free Shipping method compares with its threshold: after the
+         * discount, and with tax when Magento counts it (see Model/CarrierSubtotal.php).
+         * subtotalAmount is only a fallback for a section cached before the module update.
+         *
+         * @return {Number}
+         */
+        getAmount: function () {
+            var cart = customerData.get('cart')();
+
+            return parseFloat(
+                cart.free_shipping_amount !== undefined ? cart.free_shipping_amount : cart.subtotalAmount
+            ) || 0;
+        },
+
         getPercentage: function () {
-            subtotalAmount = customerData.get('cart')().subtotalAmount;
+            subtotalAmount = this.getAmount();
             if (subtotalAmount > maxPrice) {
                 subtotalAmount = maxPrice;
             }
@@ -40,7 +55,7 @@ define([
         },
 
         getResidualValue: function () {
-            subtotalAmount = customerData.get('cart')().subtotalAmount;
+            subtotalAmount = this.getAmount();
             if (subtotalAmount > maxPrice) {
                 subtotalAmount = maxPrice;
             }
